@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===================== LENIS SMOOTH SCROLL ===================== */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis-wrapper {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: auto !important;
+}
+
+/* Disable smooth scroll for certain elements */
+.lenis-stop {
+    pointer-events: auto;
+}
+
+/* Prevent scroll hijacking on inputs and textareas */
+input,
+textarea,
+select {
+    touch-action: manipulation;
+}
+/* ===================== LOCAL FONTS ===================== */
+
+/* ===================== LOCAL FONTS ===================== */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/Playfair_Display/static/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/Playfair_Display/static/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter/static/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter/static/Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ===================== TYPOGRAPHY ===================== */
+
+.heading-primary {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.body-text {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ===================== TYPOGRAPHY ===================== */
+
+.heading-primary {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.body-text {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+:root {
+  --color-primary: #00416A;
+  --color-primary-dark: #002a45;
+  --color-bg: #F0EAD6;
+  --color-text-primary: #1a1a1a;
+  --color-text-muted: #666666;
+  --color-border: #e2d9c8;
+}
+
+.dark {
+  --color-bg: #0f172a;
+  --color-text-primary: #f0ead6;
+}
+
+/* Force Font */
+.heading-primary {
+  font-family: "Playfair Display", i !important;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.body-text {
+  font-family: "Inter", system-ui, sans-serif, ;
+}
+html{
+  background-color: var(--color-bg) !important;
+}
+/* ===================== CUSTOM SCROLLBAR ===================== */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+  transition: background 0.4s ease, width 0.4s ease !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+  width: 10px;
+}
+
+/* Dark Mode */
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #0066a3;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #00416A;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-bg);
+}
+
+/* Extra Smooth Scrolling for Sections */
+section {
+  scroll-margin-top: 80px;
+}
