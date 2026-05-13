@@ -2,6 +2,13 @@
 
 # dependencies
 /node_modules
+/pb_data
+/pb_migrations
+/pocketbase_data
+POCKETBASE_SETUP.md
+pocketbase.exe
+seed-data.js
+/scripts
 /.pnp
 .pnp.*
 .yarn/*
