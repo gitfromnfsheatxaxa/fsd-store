@@ -6,7 +6,8 @@ import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '@/src/shared/hooks/useScrollAnimation';
 import { Button } from '@/src/shared/ui/button';
 import Link from 'next/link';
-import { Sparkles, TrendingUp, Star, Clock } from 'lucide-react';
+import { Sparkles, TrendingUp, Star, Clock, ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 interface Collection {
     id: string;
@@ -14,8 +15,7 @@ interface Collection {
     subtitle: string;
     description: string;
     image: string;
-    gradient: string;
-    icon: React.ReactNode;
+    icon: ReactNode;
     link: string;
     featured: boolean;
 }
@@ -25,10 +25,9 @@ const collections: Collection[] = [
         id: '1',
         title: 'New Arrivals',
         subtitle: 'Fresh Finds',
-        description: 'Discover the latest additions to our curated collection, featuring the newest trends and styles.',
-        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800',
-        gradient: 'from-purple-600 to-blue-600',
-        icon: <Sparkles className="w-6 h-6" />,
+        description: 'The latest additions to our curated collection — newest trends and styles.',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000&q=70&auto=format&fit=crop',
+        icon: <Sparkles className="h-5 w-5" />,
         link: '/shop',
         featured: true,
     },
@@ -36,10 +35,9 @@ const collections: Collection[] = [
         id: '2',
         title: 'Best Sellers',
         subtitle: 'Customer Favorites',
-        description: 'Explore our most loved products, chosen by thousands of satisfied customers worldwide.',
-        image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800',
-        gradient: 'from-amber-500 to-orange-600',
-        icon: <TrendingUp className="w-6 h-6" />,
+        description: 'Our most loved products, chosen by thousands of satisfied customers.',
+        image: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1000&q=70&auto=format&fit=crop',
+        icon: <TrendingUp className="h-5 w-5" />,
         link: '/shop',
         featured: true,
     },
@@ -47,21 +45,19 @@ const collections: Collection[] = [
         id: '3',
         title: 'Premium Selection',
         subtitle: 'Luxury Collection',
-        description: 'Indulge in our exclusive premium products, crafted with the finest materials and attention to detail.',
-        image: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800',
-        gradient: 'from-emerald-500 to-teal-600',
-        icon: <Star className="w-6 h-6" />,
+        description: 'Exclusive premium products, crafted with the finest materials.',
+        image: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1000&q=70&auto=format&fit=crop',
+        icon: <Star className="h-5 w-5" />,
         link: '/shop',
-        featured: true,
+        featured: false,
     },
     {
         id: '4',
         title: 'Seasonal Picks',
         subtitle: 'This Season',
-        description: 'Embrace the season with our carefully selected items perfect for the current weather and occasions.',
-        image: 'https://images.unsplash.com/photo-1512499617640-c2f999098e95?w=800',
-        gradient: 'from-rose-500 to-pink-600',
-        icon: <Clock className="w-6 h-6" />,
+        description: 'Carefully selected items perfect for the current season and occasions.',
+        image: 'https://images.unsplash.com/photo-1512499617640-c2f999098e95?w=1000&q=70&auto=format&fit=crop',
+        icon: <Clock className="h-5 w-5" />,
         link: '/shop',
         featured: false,
     },
@@ -69,10 +65,9 @@ const collections: Collection[] = [
         id: '5',
         title: 'Limited Edition',
         subtitle: 'Exclusive Drops',
-        description: 'Own a piece of exclusivity with our limited edition items, available for a short time only.',
-        image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800',
-        gradient: 'from-indigo-500 to-purple-600',
-        icon: <Sparkles className="w-6 h-6" />,
+        description: 'Own a piece of exclusivity — available for a short time only.',
+        image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&q=70&auto=format&fit=crop',
+        icon: <Sparkles className="h-5 w-5" />,
         link: '/shop',
         featured: false,
     },
@@ -80,181 +75,106 @@ const collections: Collection[] = [
         id: '6',
         title: 'Sustainable Choice',
         subtitle: 'Eco-Friendly',
-        description: 'Make a positive impact with our sustainable and eco-friendly product selections.',
-        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800',
-        gradient: 'from-green-500 to-emerald-600',
-        icon: <Star className="w-6 h-6" />,
+        description: 'Make a positive impact with our sustainable product selections.',
+        image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1000&q=70&auto=format&fit=crop',
+        icon: <Star className="h-5 w-5" />,
         link: '/shop',
         featured: false,
     },
 ];
 
+const stats = [
+    { value: '6+', label: 'Curated Collections' },
+    { value: '100+', label: 'Premium Products' },
+    { value: '5000+', label: 'Happy Customers' },
+    { value: '4.9', label: 'Average Rating' },
+];
+
 export default function CollectionsPage() {
     return (
-        <div className="min-h-screen bg-[var(--color-bg)]">
+        <div className="min-h-screen bg-[var(--color-bg)] pb-20 md:pb-0">
             <Navbar />
-            
-            <motion.main 
-                className="w-[80vw] max-w-none mx-auto px-6 py-20"
+
+            <motion.main
+                className="mx-auto w-full max-w-7xl px-6 py-16 md:px-8 md:py-20"
                 initial="hidden"
                 animate="visible"
                 variants={staggerContainer}
             >
-                {/* Header Section */}
-                <motion.div variants={fadeInUp} className="mb-20 text-center">
-                    <motion.span 
-                        className="inline-block text-sm uppercase tracking-widest text-[var(--color-primary)] mb-4"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                    >
-                        Curated Excellence
-                    </motion.span>
-                    <h1 className="heading-primary text-5xl md:text-7xl text-[var(--color-primary)] mb-6">
-                        Our Collections
-                    </h1>
-                    <p className="body-text text-[var(--color-text-muted)] text-lg max-w-2xl mx-auto">
-                        Explore our thoughtfully curated collections, each designed to elevate your lifestyle with premium quality and timeless elegance.
+                <motion.div variants={fadeInUp} className="mb-16 text-center">
+                    <p className="eyebrow">Curated excellence</p>
+                    <h1 className="heading-primary mt-3 text-5xl text-[var(--color-primary)] md:text-7xl">Our Collections</h1>
+                    <p className="body-text mx-auto mt-4 max-w-2xl text-lg text-[var(--color-text-muted)]">
+                        Thoughtfully curated collections designed to elevate your lifestyle with premium quality and timeless elegance.
                     </p>
                 </motion.div>
 
-                {/* Featured Collections */}
-                <motion.div 
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"
-                    variants={staggerContainer}
-                >
-                    {collections.map((collection, index) => (
+                <motion.div className="mb-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8" variants={staggerContainer}>
+                    {collections.map((collection) => (
                         <motion.div
                             key={collection.id}
-                            className={`group relative rounded-3xl overflow-hidden ${
-                                collection.featured ? 'md:col-span-2 lg:col-span-2' : ''
-                            }`}
                             variants={fadeInUp}
-                            initial="hidden"
-                            animate="visible"
-                            whileHover={{ y: -8 }}
+                            whileHover={{ y: -6 }}
                             transition={{ duration: 0.3 }}
+                            className={`group relative overflow-hidden rounded-3xl ${collection.featured ? 'lg:col-span-2' : ''}`}
                         >
-                            {/* Background Image */}
-                            <div 
-                                className={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-90`}
-                            />
                             <img
                                 src={collection.image}
                                 alt={collection.title}
-                                className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay transition-transform duration-700 group-hover:scale-110"
+                                loading="lazy"
+                                decoding="async"
+                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
-                            
-                            {/* Content */}
-                            <div className="relative h-80 md:h-full p-8 flex flex-col justify-between">
+                            {/* Editorial navy wash */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-primary-dark)] via-[var(--color-primary-dark)]/55 to-[var(--color-primary)]/10" />
+
+                            <div className="relative flex h-80 flex-col justify-between p-8 md:h-full">
                                 <div>
-                                    {/* Badge */}
                                     {collection.featured && (
-                                        <motion.div 
-                                            className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-xs font-medium px-4 py-2 rounded-full mb-4"
-                                            initial={{ scale: 0 }}
-                                            animate={{ scale: 1 }}
-                                            transition={{ type: 'spring', delay: 0.2 }}
-                                        >
-                                            <Sparkles className="w-3 h-3" />
-                                            Featured
-                                        </motion.div>
-                                    )}
-
-                                    {/* Title */}
-                                    <div className="flex items-center gap-3 text-white mb-2">
-                                        <motion.div 
-                                            className="p-2 bg-white/20 backdrop-blur-sm rounded-lg"
-                                            whileHover={{ scale: 1.1, rotate: 5 }}
-                                        >
-                                            {collection.icon}
-                                        </motion.div>
-                                        <span className="text-sm uppercase tracking-widest text-white/80">
-                                            {collection.subtitle}
+                                        <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-xs font-semibold text-white">
+                                            <Sparkles className="h-3 w-3" /> Featured
                                         </span>
+                                    )}
+                                    <div className="mb-2 flex items-center gap-3 text-white">
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 backdrop-blur-sm">
+                                            {collection.icon}
+                                        </span>
+                                        <span className="eyebrow !text-[var(--color-accent-soft)]">{collection.subtitle}</span>
                                     </div>
-
-                                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-3">
-                                        {collection.title}
-                                    </h3>
-
-                                    <p className="text-white/80 text-lg max-w-md">
-                                        {collection.description}
-                                    </p>
+                                    <h2 className="heading-primary text-3xl text-white md:text-4xl">{collection.title}</h2>
+                                    <p className="mt-3 max-w-md body-text text-white/75">{collection.description}</p>
                                 </div>
 
-                                {/* CTA */}
-                                <Link href={collection.link}>
-                                    <motion.div 
-                                        className="inline-flex items-center gap-3 text-white font-medium mt-6"
-                                        whileHover={{ x: 10 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <span className="bg-white text-[var(--color-primary)] px-6 py-3 rounded-full">
-                                            Explore Collection
-                                        </span>
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                        </svg>
-                                    </motion.div>
+                                <Link
+                                    href={collection.link}
+                                    className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 body-text font-medium text-[var(--color-primary)] transition-transform group-hover:translate-x-1"
+                                >
+                                    Explore collection <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </div>
-
-                            {/* Decorative Circle */}
-                            <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors duration-500" />
                         </motion.div>
                     ))}
                 </motion.div>
 
-                {/* Collection Stats */}
-                <motion.div 
-                    className="bg-[var(--color-bg-card)] rounded-3xl p-12 border border-[var(--color-border)]"
-                    variants={fadeInUp}
-                >
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                        {[
-                            { value: '6+', label: 'Curated Collections' },
-                            { value: '100+', label: 'Premium Products' },
-                            { value: '5000+', label: 'Happy Customers' },
-                            { value: '4.9', label: 'Average Rating' },
-                        ].map((stat, index) => (
-                            <motion.div
-                                key={index}
-                                className="text-center"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.3 + index * 0.1 }}
-                            >
-                                <motion.div 
-                                    className="text-4xl md:text-5xl font-bold text-[var(--color-primary)] mb-2"
-                                    whileHover={{ scale: 1.1 }}
-                                >
-                                    {stat.value}
-                                </motion.div>
-                                <p className="text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                                    {stat.label}
-                                </p>
-                            </motion.div>
+                <motion.div variants={fadeInUp} className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-10 md:p-12">
+                    <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+                        {stats.map((stat) => (
+                            <div key={stat.label} className="text-center">
+                                <div className="heading-primary text-4xl text-[var(--color-primary)] md:text-5xl">{stat.value}</div>
+                                <p className="eyebrow mt-2">{stat.label}</p>
+                            </div>
                         ))}
                     </div>
                 </motion.div>
 
-                {/* CTA Section */}
-                <motion.div 
-                    className="mt-16 text-center"
-                    variants={fadeInUp}
-                >
-                    <h2 className="heading-primary text-3xl md:text-4xl text-[var(--color-primary)] mb-6">
-                        Ready to Discover More?
-                    </h2>
-                    <p className="body-text text-[var(--color-text-muted)] text-lg mb-8 max-w-xl mx-auto">
-                        Browse our complete shop to explore all our products and find the perfect items for you.
+                <motion.div variants={fadeInUp} className="mt-16 text-center">
+                    <h2 className="heading-primary text-3xl text-[var(--color-primary)] md:text-4xl">Ready to discover more?</h2>
+                    <p className="body-text mx-auto mt-4 max-w-xl text-lg text-[var(--color-text-muted)]">
+                        Browse our complete shop to explore all products and find the perfect items for you.
                     </p>
-                    <Link href="/shop">
-                        <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white px-8 py-6 text-lg">
-                            Browse All Products
-                        </Button>
-                    </Link>
+                    <Button render={<Link href="/shop" />} size="lg" className="mt-8 h-12 bg-[var(--color-primary)] px-8 text-base text-white hover:bg-[var(--color-primary-dark)]">
+                        Browse all products
+                    </Button>
                 </motion.div>
             </motion.main>
 

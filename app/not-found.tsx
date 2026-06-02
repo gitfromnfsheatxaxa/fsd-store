@@ -9,31 +9,26 @@ import Link from 'next/link';
 
 export default function NotFound() {
     return (
-        <div className="min-h-screen bg-[var(--color-bg)]">
+        <div className="min-h-screen bg-[var(--color-bg)] pb-20 md:pb-0">
             <Navbar />
-            
-            <motion.main 
-                className="w-[80vw] max-w-none mx-auto px-6 py-20"
-                initial="hidden"
-                animate="visible"
-            >
-                <motion.div variants={fadeInUp} className="mb-12 text-center">
-                    <h1 className="heading-primary text-8xl md:text-9xl text-[var(--color-primary)] mb-6">
-                        404
-                    </h1>
-                    <h2 className="heading-primary text-4xl md:text-5xl text-[var(--color-primary)] mb-4">
-                        Page Not Found
-                    </h2>
-                    <p className="body-text text-[var(--color-text-muted)] text-lg max-w-md mx-auto mb-8">
-                        The page you are looking for doesn't exist or has been moved.
+
+            <main className="flex min-h-[calc(100vh-200px)] items-center justify-center px-6 py-20">
+                <motion.div className="text-center" initial="hidden" animate="visible" variants={fadeInUp}>
+                    <p className="heading-primary text-[7rem] leading-none text-[var(--color-accent)]/30 md:text-[10rem]">404</p>
+                    <h1 className="heading-primary -mt-4 text-4xl text-[var(--color-primary)] md:text-5xl">Page not found</h1>
+                    <p className="body-text mx-auto mt-4 max-w-md text-lg text-[var(--color-text-muted)]">
+                        The page you’re looking for doesn’t exist or has been moved.
                     </p>
-                    <Link href="/">
-                        <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white">
-                            Back to Home
+                    <div className="mt-8 flex flex-wrap justify-center gap-3">
+                        <Button render={<Link href="/" />} className="bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-dark)]">
+                            Back to home
                         </Button>
-                    </Link>
+                        <Button render={<Link href="/shop" />} variant="outline" className="border-[var(--color-border-strong)]">
+                            Browse shop
+                        </Button>
+                    </div>
                 </motion.div>
-            </motion.main>
+            </main>
 
             <Footer />
         </div>

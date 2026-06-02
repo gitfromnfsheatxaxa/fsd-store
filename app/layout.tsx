@@ -1,31 +1,38 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/src/shared/lib/SmoothScroll";
 import { ScrollToTop } from "@/src/shared/lib/ScrollToTop";
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-heading',
-  display: 'swap',
+// Display: Fraunces — an expressive, high-contrast serif for editorial headings.
+const display = Fraunces({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    style: ["normal", "italic"],
+    variable: "--font-display",
+    display: "swap",
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-body',
-  display: 'swap',
+// Body: Hanken Grotesk — a clean, warm grotesque (intentionally not Inter).
+const body = Hanken_Grotesk({
+    subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    variable: "--font-body",
+    display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "NovaStore",
-  description: "Premium E-commerce",
+    title: {
+        default: "NovaStore — Refined Essentials",
+        template: "%s · NovaStore",
+    },
+    description:
+        "A curated premium store of refined essentials — exceptional materials, thoughtful details, quiet confidence.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+        <html lang="en" className={`${display.variable} ${body.variable}`}>
             <body className="antialiased">
                 <SmoothScroll>
                     <ScrollToTop />

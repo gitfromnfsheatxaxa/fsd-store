@@ -2,30 +2,23 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Mail, Phone, MapPin, ArrowRight, User, Users, MessageCircle } from 'lucide-react';
-import { Button } from '@/src/shared/ui/button';
-import { fadeIn, staggerContainer } from '@/src/shared/hooks/useScrollAnimation';
+import { Mail, Phone, MapPin, Camera, AtSign, MessageCircle } from 'lucide-react';
+import { fadeInUp, staggerContainer } from '@/src/shared/hooks/useScrollAnimation';
 
 const footerLinks = {
-    shop: [
+    Shop: [
         { name: 'Shop All', href: '/shop' },
-        { name: 'New Arrivals', href: '#' },
-        { name: 'Best Sellers', href: '#' },
-        { name: 'Sale', href: '#' },
+        { name: 'Collections', href: '/collections' },
+        { name: 'Deals', href: '/deals' },
+        { name: 'Categories', href: '/categories' },
     ],
-    categories: [
-        { name: 'Fashion', href: '#' },
-        { name: 'Electronics', href: '#' },
-        { name: 'Home & Living', href: '#' },
-        { name: 'Accessories', href: '#' },
-    ],
-    support: [
+    Support: [
         { name: 'Contact Us', href: '#' },
         { name: 'FAQs', href: '#' },
         { name: 'Shipping Info', href: '#' },
         { name: 'Returns', href: '#' },
     ],
-    company: [
+    Company: [
         { name: 'About Us', href: '#' },
         { name: 'Careers', href: '#' },
         { name: 'Press', href: '#' },
@@ -34,156 +27,86 @@ const footerLinks = {
 };
 
 const socialLinks = [
-    { icon: User, href: '#', label: 'Facebook' },
-    { icon: Users, href: '#', label: 'Instagram' },
-    { icon: MessageCircle, href: '#', label: 'Twitter' },
+    { icon: Camera, href: '#', label: 'Instagram' },
+    { icon: AtSign, href: '#', label: 'Threads' },
+    { icon: MessageCircle, href: '#', label: 'X' },
 ];
 
 export function Footer() {
     return (
         <motion.footer
-            className="bg-[var(--color-primary)] text-white mt-20"
+            className="mt-24 bg-[var(--color-primary-dark)] text-[color-mix(in_srgb,white_92%,transparent)]"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-80px' }}
             variants={staggerContainer}
         >
-            <div className="w-[80vw] max-w-none mx-auto px-6 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-                    {/* Brand Column */}
-                    <motion.div 
-                        className="lg:col-span-2"
-                        variants={fadeIn}
-                    >
-                        <h2 className="heading-primary text-4xl tracking-tight mb-6">
-                            NovaStore
-                        </h2>
-                        <p className="body-text text-white/70 mb-6 max-w-sm">
-                            Discover premium products with exceptional quality and sophisticated design. 
-                            Your destination for curated collections.
+            <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-8">
+                <div className="grid grid-cols-2 gap-10 md:grid-cols-2 lg:grid-cols-5">
+                    {/* Brand */}
+                    <motion.div className="col-span-2" variants={fadeInUp}>
+                        <div className="flex items-center gap-2">
+                            <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
+                            <h2 className="heading-primary text-3xl tracking-tight text-white">NovaStore</h2>
+                        </div>
+                        <p className="body-text mt-5 max-w-sm text-sm leading-relaxed text-white/65">
+                            Refined essentials for modern living — exceptional materials, thoughtful details,
+                            and a quiet confidence that lasts.
                         </p>
-                        <div className="flex gap-4">
+                        <div className="mt-6 flex gap-3">
                             {socialLinks.map((social) => (
-                                <motion.a
+                                <a
                                     key={social.label}
                                     href={social.href}
-                                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
                                     aria-label={social.label}
+                                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[var(--color-accent)] hover:text-white"
                                 >
                                     <social.icon size={18} />
-                                </motion.a>
+                                </a>
                             ))}
                         </div>
                     </motion.div>
 
-                    {/* Shop Links */}
-                    <motion.div variants={fadeIn}>
-                        <h3 className="body-text text-sm font-semibold uppercase tracking-wider mb-4">
-                            Shop
-                        </h3>
-                        <ul className="space-y-3">
-                            {footerLinks.shop.map((link) => (
-                                <li key={link.name}>
-                                    <Link
-                                        href={link.href}
-                                        className="body-text text-white/70 hover:text-white transition-colors flex items-center gap-2"
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.div>
-
-                    {/* Categories Links */}
-                    <motion.div variants={fadeIn}>
-                        <h3 className="body-text text-sm font-semibold uppercase tracking-wider mb-4">
-                            Categories
-                        </h3>
-                        <ul className="space-y-3">
-                            {footerLinks.categories.map((link) => (
-                                <li key={link.name}>
-                                    <Link
-                                        href={link.href}
-                                        className="body-text text-white/70 hover:text-white transition-colors flex items-center gap-2"
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.div>
-
-                    {/* Support Links */}
-                    <motion.div variants={fadeIn}>
-                        <h3 className="body-text text-sm font-semibold uppercase tracking-wider mb-4">
-                            Support
-                        </h3>
-                        <ul className="space-y-3">
-                            {footerLinks.support.map((link) => (
-                                <li key={link.name}>
-                                    <Link
-                                        href={link.href}
-                                        className="body-text text-white/70 hover:text-white transition-colors flex items-center gap-2"
-                                    >
-                                        {link.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.div>
+                    {/* Link columns */}
+                    {Object.entries(footerLinks).map(([heading, links]) => (
+                        <motion.div key={heading} variants={fadeInUp}>
+                            <h3 className="eyebrow !text-white/55">{heading}</h3>
+                            <ul className="mt-4 space-y-3">
+                                {links.map((link) => (
+                                    <li key={link.name}>
+                                        <Link
+                                            href={link.href}
+                                            className="body-text text-sm text-white/65 transition-colors hover:text-[var(--color-accent-soft)]"
+                                        >
+                                            {link.name}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </motion.div>
+                    ))}
                 </div>
 
-
-
-                {/* Contact Info */}
-                <motion.div
-                    className="border-t border-white/10 mt-12 pt-12"
-                    variants={staggerContainer}
-                >
-                    <div className="flex flex-wrap gap-8">
-                        <motion.a
-                            href="mailto:hello@novastore.com"
-                            className="body-text text-white/70 hover:text-white transition-colors flex items-center gap-2"
-                            variants={fadeIn}
-                        >
-                            <Mail size={16} />
-                            hello@novastore.com
-                        </motion.a>
-                        <motion.a
-                            href="tel:+1234567890"
-                            className="body-text text-white/70 hover:text-white transition-colors flex items-center gap-2"
-                            variants={fadeIn}
-                        >
-                            <Phone size={16} />
-                            +1 (234) 567-890
-                        </motion.a>
-                        <motion.div
-                            className="body-text text-white/70 flex items-center gap-2"
-                            variants={fadeIn}
-                        >
-                            <MapPin size={16} />
-                            123 Fashion Street, New York, NY 10001
-                        </motion.div>
-                    </div>
+                {/* Contact */}
+                <motion.div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-10" variants={fadeInUp}>
+                    <a href="mailto:hello@novastore.com" className="body-text flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
+                        <Mail size={16} /> hello@novastore.com
+                    </a>
+                    <a href="tel:+1234567890" className="body-text flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-white">
+                        <Phone size={16} /> +1 (234) 567-890
+                    </a>
+                    <span className="body-text flex items-center gap-2 text-sm text-white/65">
+                        <MapPin size={16} /> 123 Fashion Street, New York, NY 10001
+                    </span>
                 </motion.div>
 
-                {/* Bottom Bar */}
-                <motion.div
-                    className=" border-white/10 mt-1 pt-8"
-                    variants={fadeIn}
-                >
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                        <p className="body-text text-white/50 text-sm">
-                            © 2026 NovaStore. All rights reserved.
-                        </p>
-                        <div className="flex gap-6 body-text text-white/50 text-sm">
-                            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-                            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
-                            <Link href="#" className="hover:text-white transition-colors">Cookie Policy</Link>
-                        </div>
+                {/* Bottom */}
+                <motion.div className="mt-8 flex flex-col items-center justify-between gap-4 md:flex-row" variants={fadeInUp}>
+                    <p className="body-text text-sm text-white/45">© 2026 NovaStore. All rights reserved.</p>
+                    <div className="body-text flex gap-6 text-sm text-white/45">
+                        <Link href="#" className="transition-colors hover:text-white">Privacy</Link>
+                        <Link href="#" className="transition-colors hover:text-white">Terms</Link>
+                        <Link href="#" className="transition-colors hover:text-white">Cookies</Link>
                     </div>
                 </motion.div>
             </div>

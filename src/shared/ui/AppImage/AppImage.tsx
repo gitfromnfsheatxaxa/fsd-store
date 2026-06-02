@@ -12,6 +12,8 @@ interface AppImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
     noiseSize?: 'small' | 'medium' | 'large';
     /** Whether to show a skeleton placeholder before noise */
     showSkeleton?: boolean;
+    /** Eager-load + high fetch priority for above-the-fold images */
+    priority?: boolean;
 }
 
 export function AppImage({
@@ -22,6 +24,8 @@ export function AppImage({
     ErrorIcon,
     noiseSize = 'medium',
     showSkeleton = false,
+    priority = false,
+    loading,
     onLoad,
     onError,
     style,
@@ -29,17 +33,21 @@ export function AppImage({
 }: AppImageProps) {
     const [isLoaded, setIsLoaded] = useState(false);
     const [hasError, setHasError] = useState(false);
+    const [trackedSrc, setTrackedSrc] = useState(src);
     const imgRef = useRef<HTMLImageElement | null>(null);
 
-    useEffect(() => {
+    // Reset load state when the source changes (render-time adjustment —
+    // the React-recommended alternative to a resetting effect).
+    if (src !== trackedSrc) {
+        setTrackedSrc(src);
         setIsLoaded(false);
         setHasError(false);
-    }, [src]);
+    }
 
+    // Handle images already cached by the browser (no onLoad fires).
     useEffect(() => {
         const img = imgRef.current;
-        if (!img) return;
-        if (img.complete && img.naturalWidth > 0) {
+        if (img && img.complete && img.naturalWidth > 0) {
             setIsLoaded(true);
         }
     }, [src]);
@@ -105,6 +113,9 @@ export function AppImage({
                 ref={imgRef}
                 src={src}
                 alt={alt}
+                loading={loading ?? (priority ? 'eager' : 'lazy')}
+                decoding="async"
+                fetchPriority={priority ? 'high' : 'auto'}
                 className={`${styles.image} ${isLoaded || hasError ? styles.imageLoaded : ''}`}
                 onLoad={handleLoad}
                 onError={handleError}

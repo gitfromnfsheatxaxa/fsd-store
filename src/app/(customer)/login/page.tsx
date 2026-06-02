@@ -1,44 +1,52 @@
 'use client';
 
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from '@/src/features/navbar/ui/Navbar';
 import { Footer } from '@/src/features/footer/ui/Footer';
-import { motion } from 'framer-motion';
+import { LoginForm } from '@/src/features/auth/ui/LoginForm';
+import { RegisterForm } from '@/src/features/auth/ui/RegisterForm';
 import { fadeInUp } from '@/src/shared/hooks/useScrollAnimation';
-import { Button } from '@/src/shared/ui/button';
-import Link from 'next/link';
 
 export default function LoginPage() {
-    return (
-        <div className="min-h-screen bg-[var(--color-bg)]">
-            <Navbar />
-            
-            <motion.main 
-                className="w-[80vw] max-w-none mx-auto px-6 py-20"
-                initial="hidden"
-                animate="visible"
-            >
-                <motion.div variants={fadeInUp} className="mb-12">
-                    <h1 className="heading-primary text-5xl md:text-6xl text-[var(--color-primary)] mb-4">
-                        Login
-                    </h1>
-                    <p className="body-text text-[var(--color-text-muted)] text-lg">
-                        Welcome back! Please login to your account.
-                    </p>
-                </motion.div>
+    const [isLogin, setIsLogin] = useState(true);
 
-                {/* Placeholder content */}
-                <motion.div 
-                    className="bg-white/50 dark:bg-zinc-800/50 rounded-3xl p-12 text-center border border-[var(--color-border)] max-w-md mx-auto"
-                    variants={fadeInUp}
-                >
-                    <p className="body-text text-[var(--color-text-muted)] mb-6">
-                        Login page content coming soon...
+    return (
+        <div className="min-h-screen bg-[var(--color-bg)] pb-20 md:pb-0">
+            <Navbar />
+
+            <main className="flex min-h-[calc(100vh-80px)] items-center justify-center px-6 py-16 md:py-20">
+                <motion.div className="w-full max-w-md" initial="hidden" animate="visible" variants={fadeInUp}>
+                    <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-8 shadow-[var(--shadow-md)] md:p-10">
+                        <div className="mb-8 text-center">
+                            <h1 className="heading-primary text-3xl text-[var(--color-primary)] md:text-4xl">
+                                {isLogin ? 'Welcome back' : 'Create account'}
+                            </h1>
+                            <p className="body-text mt-2 text-[var(--color-text-muted)]">
+                                {isLogin ? 'Sign in to continue to NovaStore' : 'Join us and start your shopping journey'}
+                            </p>
+                        </div>
+
+                        <AnimatePresence mode="wait">
+                            {isLogin ? (
+                                <motion.div key="login" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 16 }} transition={{ duration: 0.25 }}>
+                                    <LoginForm onSwitchToRegister={() => setIsLogin(false)} />
+                                </motion.div>
+                            ) : (
+                                <motion.div key="register" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.25 }}>
+                                    <RegisterForm onSwitchToLogin={() => setIsLogin(true)} />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
+                    <p className="mt-8 text-center body-text text-xs text-[var(--color-text-muted)]">
+                        By continuing, you agree to our{' '}
+                        <a href="#" className="text-[var(--color-primary)] hover:underline">Terms of Service</a> and{' '}
+                        <a href="#" className="text-[var(--color-primary)] hover:underline">Privacy Policy</a>
                     </p>
-                    <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white">
-                        Login Placeholder
-                    </Button>
                 </motion.div>
-            </motion.main>
+            </main>
 
             <Footer />
         </div>

@@ -5,7 +5,7 @@ import { FeaturedProducts } from '@/src/app/(customer)/HomePage/sections/Feature
 
 export default function HomePage() {
     return (
-        <div className="min-h-screen bg-[var(--color-bg)] overflow-x-hidden scroll-smooth">
+        <div className="min-h-screen overflow-x-hidden bg-[var(--color-bg)] pb-20 md:pb-0">
             <Navbar />
             <Hero />
             <FeaturedProducts />

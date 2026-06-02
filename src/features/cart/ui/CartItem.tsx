@@ -3,10 +3,8 @@
 import { motion } from 'framer-motion';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { AppImage } from '@/src/shared/ui/AppImage';
-import { Button } from '@/src/shared/ui/button';
 
 interface CartItemProps {
-    id: string;
     name: string;
     price: number;
     image: string;
@@ -17,7 +15,6 @@ interface CartItemProps {
 }
 
 export function CartItem({
-    id,
     name,
     price,
     image,
@@ -29,72 +26,56 @@ export function CartItem({
     return (
         <motion.div
             layout
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, x: -100 }}
+            exit={{ opacity: 0, x: -80 }}
             transition={{ duration: 0.3 }}
-            className="flex gap-4 p-4 bg-white/80 dark:bg-zinc-800/80 rounded-2xl border border-[var(--color-border)]"
+            className="flex gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4"
         >
-            {/* Product Image */}
-            <div className="w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-zinc-100">
-                <AppImage
-                    src={image}
-                    alt={name}
-                    className="w-full h-full object-cover"
-                    noiseSize="small"
-                />
+            <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-[var(--color-bg-elevated)]">
+                <AppImage src={image} alt={name} noiseSize="small" className="h-full w-full object-cover" />
             </div>
 
-            {/* Product Info */}
-            <div className="flex-1 flex flex-col justify-between">
+            <div className="flex flex-1 flex-col justify-between">
                 <div>
-                    <h3 className="heading-primary text-base text-[var(--color-primary)] font-medium">
-                        {name}
-                    </h3>
-                    <p className="body-text text-[var(--color-text-muted)] text-sm mt-1">
-                        ${price.toFixed(2)}
-                    </p>
+                    <h3 className="heading-primary text-base font-medium text-[var(--color-primary)]">{name}</h3>
+                    <p className="body-text mt-1 text-sm text-[var(--color-text-muted)]">${price.toFixed(2)} each</p>
                 </div>
 
-                <div className="flex items-center justify-between mt-3">
-                    {/* Quantity Controls */}
-                    <div className="flex items-center gap-2">
-                        <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
+                <div className="mt-3 flex items-center justify-between">
+                    <div className="flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] p-0.5">
+                        <button
+                            type="button"
                             onClick={onDecrement}
-                            className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
+                            aria-label="Decrease quantity"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary)]/10"
                         >
                             <Minus size={14} />
-                        </motion.button>
-                        <span className="body-text text-sm font-medium w-8 text-center">
-                            {quantity}
-                        </span>
-                        <motion.button
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
+                        </button>
+                        <span className="w-8 text-center body-text text-sm font-medium">{quantity}</span>
+                        <button
+                            type="button"
                             onClick={onIncrement}
-                            className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-600 transition-colors"
+                            aria-label="Increase quantity"
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary)]/10"
                         >
                             <Plus size={14} />
-                        </motion.button>
+                        </button>
                     </div>
 
-                    {/* Remove Button */}
-                    <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
+                    <button
+                        type="button"
                         onClick={onRemove}
-                        className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors"
+                        aria-label={`Remove ${name} from cart`}
+                        className="rounded-full p-2 text-red-500 transition-colors hover:bg-red-500/10"
                     >
                         <Trash2 size={18} />
-                    </motion.button>
+                    </button>
                 </div>
             </div>
 
-            {/* Item Total */}
-            <div className="flex flex-col items-end justify-between">
-                <p className="heading-primary text-lg text-[var(--color-primary)] font-semibold">
+            <div className="flex flex-col items-end justify-start">
+                <p className="heading-primary text-lg font-semibold text-[var(--color-primary)]">
                     ${(price * quantity).toFixed(2)}
                 </p>
             </div>
