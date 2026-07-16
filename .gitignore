@@ -2,13 +2,6 @@
 
 # dependencies
 /node_modules
-/pb_data
-/pb_migrations
-/pocketbase_data
-POCKETBASE_SETUP.md
-pocketbase.exe
-seed-data.js
-/scripts
 /.pnp
 .pnp.*
 .yarn/*
@@ -27,9 +20,23 @@ seed-data.js
 # production
 /build
 
+# PocketBase — the storefront's optional local backend.
+#
+# The binary is a 31MB third-party download and the two data directories are runtime state
+# (SQLite files plus a generated types.d.ts). Neither is ours and neither belongs in a clone.
+# `pb_migrations/`, `scripts/` and POCKETBASE_SETUP.md are NOT listed here on purpose: they are
+# the schema, the tooling `package.json` actually invokes (`npm run seed`), and the doc the
+# README links to. Ignoring those would hand a fresh clone a broken `npm run seed` and a dead
+# link — which is exactly what this file used to do, harmlessly, only because they were
+# committed before the rule existed.
+pocketbase.exe
+/pb_data
+/pocketbase_data
+
 # misc
 .DS_Store
 *.pem
+*.stackdump
 
 # debug
 npm-debug.log*
