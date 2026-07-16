@@ -3,6 +3,7 @@ import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/src/shared/lib/SmoothScroll";
 import { ScrollToTop } from "@/src/shared/lib/ScrollToTop";
+import { ThemeScript } from "@/src/features/theme/ui/ThemeScript";
 
 // Display: Fraunces — an expressive, high-contrast serif for editorial headings.
 const display = Fraunces({
@@ -32,7 +33,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={`${display.variable} ${body.variable}`}>
+        // `suppressHydrationWarning`: ThemeScript sets the `dark` class on this element before
+        // React hydrates, so the server's class list intentionally differs from the client's.
+        <html
+            lang="en"
+            className={`${display.variable} ${body.variable}`}
+            suppressHydrationWarning
+        >
+            <head>
+                <ThemeScript />
+            </head>
             <body className="antialiased">
                 <SmoothScroll>
                     <ScrollToTop />
